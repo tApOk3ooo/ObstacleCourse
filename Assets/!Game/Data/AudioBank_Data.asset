@@ -1,0 +1,25 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d76eba5d8e45c104dbd0db1dc8cd11e2, type: 3}
+  m_Name: AudioBank_Data
+  m_EditorClassIdentifier: Assembly-CSharp::ObstacleCourse.Core.AudioBankData
+  _clips:
+  - {fileID: 8300000, guid: fdb199ae0060e7742be07dae2c3b5ff9, type: 3}
+  - {fileID: 8300000, guid: efe3e65e01c441d48b484cf36315c467, type: 3}
+  - {fileID: 8300000, guid: ff919c122132c9b40bd22a7b8efb2047, type: 3}
+  - {fileID: 8300000, guid: 2af3482e1de50894690d06769ed0b9b4, type: 3}
+  - {fileID: 8300000, guid: 2636c721443f5794c9c88f7a0441ca79, type: 3}
+  - {fileID: 8300000, guid: cee14881a5c3f0d438b696e1d552c03c, type: 3}
+  - {fileID: 8300000, guid: 67c4cd6b6854686469637f074f0be79c, type: 3}
+  - {fileID: 8300000, guid: 8393b5a1a3df8f34780d54d37edcfff3, type: 3}
+  - {fileID: 8300000, guid: 977006245225b174093cefb1d3124433, type: 3}
+  - {fileID: 8300000, guid: 6934f33b44ecb38468b4b9dbe9eaedca, type: 3}

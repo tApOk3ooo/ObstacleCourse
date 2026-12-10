@@ -1,0 +1,18 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dd0a806eb96acac4c807ae908f3c1c60, type: 3}
+  m_Name: LevelCatalog_Data
+  m_EditorClassIdentifier: Assembly-CSharp::ObstacleCourse.Core.LevelCatalogData
+  _levels:
+  - {fileID: 11400000, guid: cf10cf27acf95994f98ebb2695909764, type: 2}
+  - {fileID: 11400000, guid: 132301af313b8a94a9cfe6e5702dd766, type: 2}
+  - {fileID: 11400000, guid: 581d71254ddfe6744a09b37ff1bca6d5, type: 2}
