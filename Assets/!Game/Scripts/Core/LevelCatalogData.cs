@@ -9,5 +9,15 @@ namespace ObstacleCourse.Core
         [SerializeField] private List<LevelConfigData> _levels = new List<LevelConfigData>();
 
         public List<LevelConfigData> Levels => _levels;
+
+        public LevelConfigData GetLevel(int levelIndex)
+        {
+            return _levels[levelIndex];
+        }
+
+        public bool HasNextLevel(int levelIndex)
+        {
+            return levelIndex + 1 < _levels.Count;
+        }
     }
 }

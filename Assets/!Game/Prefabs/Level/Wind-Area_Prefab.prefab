@@ -4930,7 +4930,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ObstacleCourse.Level.WindArea
   _direction: {x: -1, y: 0}
-  _pressure: 110
+  _pressure: 50
   _affectedLayers:
     serializedVersion: 2
     m_Bits: 128

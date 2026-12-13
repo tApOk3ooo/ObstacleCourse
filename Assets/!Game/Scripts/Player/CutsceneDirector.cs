@@ -17,6 +17,8 @@ namespace ObstacleCourse.Player
         private float _remainingTime;
 
         public event Action StartCutsceneCompleted;
+        public event Action DeathCutsceneCompleted;
+        public event Action FinishCutsceneCompleted;
 
         private void OnEnable()
         {
@@ -53,6 +55,14 @@ namespace ObstacleCourse.Player
                 }
 
                 StartCutsceneCompleted?.Invoke();
+            }
+            else if (completed == CutsceneType.Death)
+            {
+                DeathCutsceneCompleted?.Invoke();
+            }
+            else if (completed == CutsceneType.Finish)
+            {
+                FinishCutsceneCompleted?.Invoke();
             }
         }
 

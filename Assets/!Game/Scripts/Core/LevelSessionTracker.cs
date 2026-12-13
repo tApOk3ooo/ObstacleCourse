@@ -24,7 +24,11 @@ namespace ObstacleCourse.Core
 
         public event Action<int> ProgressChanged;
         public event Action<int, int> AchievementCollected;
+        public event Action<int> SessionFailed;
+        public event Action<int, float, int> LevelCompleted;
 
+        public LevelConfigData LevelConfig => _levelConfig;
+        public LevelCatalogData LevelCatalog => _levelCatalog;
         public int CollectedAchievements => _collectedAchievementIdentifiers.Count;
         public int TotalAchievements => _levelConfig.TotalAchievements;
         public int CurrentProgressPercent => Mathf.Max(0, _lastReportedPercent);
@@ -69,6 +73,7 @@ namespace ObstacleCourse.Core
             _isSessionActive = false;
             _hasEnded = true;
             GameProgressService.RecordRunDeath(_levelConfig.LevelIndex);
+            SessionFailed?.Invoke(CurrentProgressPercent);
         }
 
         public void CompleteLevel()
@@ -86,6 +91,7 @@ namespace ObstacleCourse.Core
             int totalErrors = GameProgressService.GetRunDeaths(_levelConfig.LevelIndex);
             int earnedStars = _levelConfig.CalculateStars(_elapsedSeconds, totalErrors);
             GameProgressService.RecordLevelWin(_levelConfig.LevelIndex, earnedStars, _levelCatalog.Levels.Count);
+            LevelCompleted?.Invoke(earnedStars, _elapsedSeconds, totalErrors);
         }
 
         private void UpdateProgress()

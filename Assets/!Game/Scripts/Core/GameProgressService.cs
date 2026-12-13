@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 
 namespace ObstacleCourse.Core
@@ -9,6 +10,31 @@ namespace ObstacleCourse.Core
         private const string RunDeathsKeyPrefix = "OC_RunDeaths_";
         private const string MasterVolumeKey = "OC_MasterVolume";
         private const float DefaultVolume = 0.7f;
+
+        public static event Action<float> VolumeChanged;
+
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+        private static void ResetStatics()
+        {
+            VolumeChanged = null;
+        }
+
+        public static bool IsLevelUnlocked(int levelIndex)
+        {
+            if (levelIndex <= 0)
+            {
+                return true;
+            }
+
+            return PlayerPrefs.GetInt(UnlockedLevelKey, 0) >= levelIndex;
+        }
+
+        public static int GetHighestUnlockedLevel(int totalLevels)
+        {
+            int unlocked = PlayerPrefs.GetInt(UnlockedLevelKey, 0);
+            int maxIndex = totalLevels > 0 ? totalLevels - 1 : 0;
+            return Mathf.Clamp(unlocked, 0, maxIndex);
+        }
 
         public static int GetBestStars(int levelIndex)
         {
@@ -42,9 +68,24 @@ namespace ObstacleCourse.Core
             return Mathf.Max(0, PlayerPrefs.GetInt(RunDeathsKeyPrefix + levelIndex, 0));
         }
 
+        public static void ResetRunDeaths(int levelIndex)
+        {
+            PlayerPrefs.DeleteKey(RunDeathsKeyPrefix + levelIndex);
+            PlayerPrefs.Save();
+        }
+
         public static float GetVolume()
         {
             return Mathf.Clamp01(PlayerPrefs.GetFloat(MasterVolumeKey, DefaultVolume));
+        }
+
+        public static void SetVolume(float volume)
+        {
+            float clampedVolume = Mathf.Clamp01(volume);
+            AudioListener.volume = clampedVolume;
+            PlayerPrefs.SetFloat(MasterVolumeKey, clampedVolume);
+            PlayerPrefs.Save();
+            VolumeChanged?.Invoke(clampedVolume);
         }
     }
 }
