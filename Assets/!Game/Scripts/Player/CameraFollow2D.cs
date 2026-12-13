@@ -16,8 +16,15 @@ namespace ObstacleCourse.Player
         private Camera _camera;
         private Vector3 _currentVelocity;
 
-        private void Awake() => _camera = GetComponent<Camera>();
-        private void Start() => SnapToTarget();
+        private void Awake()
+        {
+            _camera = GetComponent<Camera>();
+        }
+
+        private void Start()
+        {
+            SnapToTarget();
+        }
 
         private void LateUpdate()
         {

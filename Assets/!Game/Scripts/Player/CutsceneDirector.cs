@@ -18,8 +18,15 @@ namespace ObstacleCourse.Player
 
         public event Action StartCutsceneCompleted;
 
-        private void OnEnable() => _player.Died += HandlePlayerDied;
-        private void OnDisable() => _player.Died -= HandlePlayerDied;
+        private void OnEnable()
+        {
+            _player.Died += HandlePlayerDied;
+        }
+
+        private void OnDisable()
+        {
+            _player.Died -= HandlePlayerDied;
+        }
 
         private void Update()
         {

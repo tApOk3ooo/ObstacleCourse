@@ -16,7 +16,10 @@ namespace ObstacleCourse.Player
 
         private PlayerMovement _movement;
 
-        private void Awake() => _movement = GetComponent<PlayerMovement>();
+        private void Awake()
+        {
+            _movement = GetComponent<PlayerMovement>();
+        }
 
         private void Update()
         {

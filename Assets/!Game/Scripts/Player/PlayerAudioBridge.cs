@@ -13,7 +13,10 @@ namespace ObstacleCourse.Player
         private PlayerMovement _movement;
         private float _nextPushSoundTime;
 
-        private void Awake() => _movement = GetComponent<PlayerMovement>();
+        private void Awake()
+        {
+            _movement = GetComponent<PlayerMovement>();
+        }
 
         private void OnEnable()
         {
@@ -31,9 +34,20 @@ namespace ObstacleCourse.Player
             _movement.OnPushing -= HandleOnPushing;
         }
 
-        private void HandleJumped() => _audioPlayer.PlayAudioByIndex(AudioIndex.Jump);
-        private void HandleLanded() => _audioPlayer.PlayAudioByIndex(AudioIndex.Land);
-        private void HandleDied() => _audioPlayer.PlayAudioByIndex(AudioIndex.Death);
+        private void HandleJumped()
+        {
+            _audioPlayer.PlayAudioByIndex(AudioIndex.Jump);
+        }
+
+        private void HandleLanded()
+        {
+            _audioPlayer.PlayAudioByIndex(AudioIndex.Land);
+        }
+
+        private void HandleDied()
+        {
+            _audioPlayer.PlayAudioByIndex(AudioIndex.Death);
+        }
 
         private void HandleOnPushing()
         {

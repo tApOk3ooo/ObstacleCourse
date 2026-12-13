@@ -8,6 +8,9 @@ namespace ObstacleCourse.Core
     {
         [SerializeField] private List<AudioClip> _clips = new List<AudioClip>();
 
-        public AudioClip GetClip(AudioIndex audioIndex) => _clips[(int)audioIndex];
+        public AudioClip GetClip(AudioIndex audioIndex)
+        {
+            return _clips[(int)audioIndex];
+        }
     }
 }

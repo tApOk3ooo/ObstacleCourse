@@ -82,8 +82,15 @@ namespace ObstacleCourse.Player
             _pushableFilter.SetLayerMask(GameLayers.PushableMask);
         }
 
-        private void OnEnable() => _playerActionMap.Enable();
-        private void OnDisable() => _playerActionMap.Disable();
+        private void OnEnable()
+        {
+            _playerActionMap.Enable();
+        }
+
+        private void OnDisable()
+        {
+            _playerActionMap.Disable();
+        }
 
         private void Update()
         {
@@ -118,10 +125,10 @@ namespace ObstacleCourse.Player
 
         private void FixedUpdate()
         {
-            float dt = Time.fixedDeltaTime;
+            float deltaTime = Time.fixedDeltaTime;
             if (_jumpLaunchGraceCounter > 0f)
             {
-                _jumpLaunchGraceCounter -= dt;
+                _jumpLaunchGraceCounter -= deltaTime;
             }
 
             bool wasGrounded = IsGrounded;
@@ -144,18 +151,18 @@ namespace ObstacleCourse.Player
             }
             else if (_coyoteCounter > 0f)
             {
-                _coyoteCounter -= dt;
+                _coyoteCounter -= deltaTime;
             }
 
             _currentSurfaceVelocityX = groundedNow ? surfaceVelocity.x : 0f;
 
             Vector2 velocity = _body.linearVelocity;
-            float baseSurfaceVx = wasGrounded && groundedNow ? _previousSurfaceVelocityX : _currentSurfaceVelocityX;
-            float relativeVx = velocity.x - baseSurfaceVx;
-            float targetRelativeVx = _controlEnabled && !IsDead ? _moveInputX * _moveSpeed : 0f;
+            float baseSurfaceVelocityX = wasGrounded && groundedNow ? _previousSurfaceVelocityX : _currentSurfaceVelocityX;
+            float relativeVelocityX = velocity.x - baseSurfaceVelocityX;
+            float targetRelativeVelocityX = _controlEnabled && !IsDead ? _moveInputX * _moveSpeed : 0f;
             float acceleration = groundedNow ? _groundAcceleration : _airAcceleration;
 
-            velocity.x = _currentSurfaceVelocityX + Mathf.MoveTowards(relativeVx, targetRelativeVx, acceleration * dt);
+            velocity.x = _currentSurfaceVelocityX + Mathf.MoveTowards(relativeVelocityX, targetRelativeVelocityX, acceleration * deltaTime);
 
             bool jumpedThisStep = false;
             if (_controlEnabled && !IsDead && _jumpBufferCounter > 0f && _coyoteCounter > 0f)
@@ -175,7 +182,7 @@ namespace ObstacleCourse.Player
 
             if (!_jumpHeld && velocity.y > 0f)
             {
-                velocity.y += Physics2D.gravity.y * (_body.gravityScale * (_jumpCutGravityMultiplier - 1f)) * dt;
+                velocity.y += Physics2D.gravity.y * (_body.gravityScale * (_jumpCutGravityMultiplier - 1f)) * deltaTime;
             }
 
             _body.linearVelocity = velocity;

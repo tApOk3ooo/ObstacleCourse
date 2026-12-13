@@ -43,7 +43,14 @@ namespace ObstacleCourse.Player
             _cutsceneDirector.PlayFinishCutscene();
         }
 
-        private void HandleStartCutsceneCompleted() => _sessionTracker.BeginGameplay();
-        private void HandlePlayerDied() => _sessionTracker.HandlePlayerDied();
+        private void HandleStartCutsceneCompleted()
+        {
+            _sessionTracker.BeginGameplay();
+        }
+
+        private void HandlePlayerDied()
+        {
+            _sessionTracker.HandlePlayerDied();
+        }
     }
 }

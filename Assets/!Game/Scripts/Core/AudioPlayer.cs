@@ -26,7 +26,10 @@ namespace ObstacleCourse.Core
             }
         }
 
-        public void PlayAudioByIndex(AudioIndex audioIndex) => _sfxSource.PlayOneShot(_audioBank.GetClip(audioIndex));
+        public void PlayAudioByIndex(AudioIndex audioIndex)
+        {
+            _sfxSource.PlayOneShot(_audioBank.GetClip(audioIndex));
+        }
 
         public void StartAmbient(AudioIndex audioIndex)
         {

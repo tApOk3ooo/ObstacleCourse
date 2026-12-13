@@ -10,7 +10,10 @@ namespace ObstacleCourse.Core
         private const string MasterVolumeKey = "OC_MasterVolume";
         private const float DefaultVolume = 0.7f;
 
-        public static int GetBestStars(int levelIndex) => Mathf.Clamp(PlayerPrefs.GetInt(BestStarsKeyPrefix + levelIndex, 0), 0, 3);
+        public static int GetBestStars(int levelIndex)
+        {
+            return Mathf.Clamp(PlayerPrefs.GetInt(BestStarsKeyPrefix + levelIndex, 0), 0, 3);
+        }
 
         public static void RecordLevelWin(int levelIndex, int earnedStars, int totalLevels)
         {
@@ -34,8 +37,14 @@ namespace ObstacleCourse.Core
             PlayerPrefs.Save();
         }
 
-        public static int GetRunDeaths(int levelIndex) => Mathf.Max(0, PlayerPrefs.GetInt(RunDeathsKeyPrefix + levelIndex, 0));
+        public static int GetRunDeaths(int levelIndex)
+        {
+            return Mathf.Max(0, PlayerPrefs.GetInt(RunDeathsKeyPrefix + levelIndex, 0));
+        }
 
-        public static float GetVolume() => Mathf.Clamp01(PlayerPrefs.GetFloat(MasterVolumeKey, DefaultVolume));
+        public static float GetVolume()
+        {
+            return Mathf.Clamp01(PlayerPrefs.GetFloat(MasterVolumeKey, DefaultVolume));
+        }
     }
 }

@@ -13,6 +13,7 @@ namespace ObstacleCourse.Core
         [SerializeField] private int _totalAchievements;
 
         public int LevelIndex => _levelIndex;
+        public int TotalAchievements => _totalAchievements;
 
         public int CalculateStars(float elapsedSeconds, int runErrors)
         {
